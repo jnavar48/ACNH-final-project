@@ -1,0 +1,113 @@
+<html>
+    <head>
+        <title>ACNH Critter Tracker</title>
+        <link rel="stylesheet" href="ACNH-stylesheet.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    </head>
+    <body>
+    <nav id="main-nav">
+        <span class="logo">&#127811 Critter Tracker</span>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+           <li><a href="">Help</a></li>
+        </ul>
+    </nav>
+    <div class="search-container">
+        <input type="text" id="stock-input" placeholder="Search Fish, bug, sea creatures...">
+    </div>
+    <div class="filter-bar">
+        <button class="chip active">All</button>
+        <button class="chip">&#128031 Fish</button>
+        <button class="chip">&#129419 Bugs</button>
+        <button class="chip">&#128025 Sea Creatures</button>
+        <select class="chip">
+            <option>Month</option>
+        </select>
+        <select class="chip">
+            <option>Location</option>
+        </select>
+        <label class="chip"><input type="checkbox"> Missing only</label>
+    </div>
+
+    <div class="progress-section">
+    <div class="progress-card">
+        <b>Fish</b> <span id="fish-count">32 / 80</span>
+        <div class="progress-bar">
+        <div class="progress-fill" id="fish-fill" style="width: 40%"></div>
+        </div>
+    </div>
+
+    <div class="progress-card">
+        <b>Bugs</b> <span id="bugs-count">20 / 80</span>
+        <div class="progress-bar">
+        <div class="progress-fill" id="bugs-fill" style="width: 25%"></div>
+        </div>
+    </div>
+
+    <div class="progress-card">
+        <b>Sea Creatures</b> <span id="sea-count">9 / 40</span>
+        <div class="progress-bar">
+        <div class="progress-fill" id="sea-fill" style="width: 22%"></div>
+        </div>
+    </div>
+    </div>
+    <!-- TEST -->
+
+    <h3>Catchable right now</h3>
+    <div class="critter-grid">
+        <button class="critter-card" data-name="Critter A" data-type="Fish"
+          data-months="Mar - Nov" data-time="4 PM - 9 AM" data-location="River" data-price="400">
+        <div class="critter-img">image</div>
+        <b>Critter A</b>
+        <small>Mar - Nov · 4 PM - 9 AM · River</small>
+        </button>
+
+        <button class="critter-card" data-name="Critter B" data-type="Bug"
+          data-months="Jun - Sep" data-time="All day" data-location="On trees" data-price="1200">
+            <div class="critter-img">image</div>
+            <b>Critter B</b>
+            <small>Jun - Sep · All day · On trees</small>
+        </button>
+
+        <button class="critter-card" data-name="Critter C" data-type="Sea Creature"
+          data-months="All year" data-time="9 PM - 4 AM" data-location="Ocean" data-price="600">
+            <div class="critter-img">image</div>
+            <b>Critter C</b>
+            <small>All year · 9 PM - 4 AM · Ocean</small>
+        </button>
+
+        <button class="critter-card" data-name="Critter D" data-type="Fish"
+          data-months="Dec - Feb" data-time="All day" data-location="Pier" data-price="900">
+            <div class="critter-img">image</div>
+            <b>Critter D</b>
+            <small>Dec - Feb · All day · Pier</small>
+        </button>
+    </div>
+
+<!-- the pop-up (one shared dialog, filled in by JS) -->
+    <dialog id="critter-modal">
+    <div class="modal-body">
+        <button id="modal-close" aria-label="Close">✕</button>
+        <div class="modal-img">image</div>
+            <h2 id="modal-name"></h2>
+            <p id="modal-type"></p>
+            <ul class="modal-details">
+            <li><b>Months:</b> <span id="modal-months"></span></li>
+            <li><b>Time:</b> <span id="modal-time"></span></li>
+            <li><b>Location:</b> <span id="modal-location"></span></li>
+            <li><b>Sell price:</b> <span id="modal-price"></span> Bells</li>
+            </ul>
+         <label><input type="checkbox" id="modal-collected"> Collected</label>
+        </div>
+    </dialog>
+   
+
+    <script src="ACNH-scripts.js"></script>
+
+    <!-- ADD ALL CREATURES HERE. -->
+
+    </body>
+</html>
