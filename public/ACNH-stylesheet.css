@@ -131,7 +131,7 @@ button, input, select, textarea {
   border-radius: 8px;
   padding: 10px;
   background-color: #fff;
-  font-family: inherit;   /* buttons don't inherit fonts otherwise */
+  font-family: inherit;   
   font-size: 1rem;
   text-align: left;
   cursor: pointer;
@@ -161,12 +161,12 @@ button, input, select, textarea {
   width: min(480px, 90vw);
   border: 3px solid #555;
   border-radius: 14px;
-  padding: 0;             /* padding lives on .modal-body so backdrop clicks work */
+  padding: 0;             
   font-family: inherit;
 }
 
 #critter-modal::backdrop {
-  background: rgba(0, 0, 0, 0.5);   /* dims the page behind */
+  background: rgba(0, 0, 0, 0.5);  
 }
 
 .modal-body {
@@ -175,7 +175,7 @@ button, input, select, textarea {
 }
 
 .modal-img {
-  height: 160px;          /* bigger image in the enlarged view */
+  height: 160px;        
 }
 
 #modal-close {
@@ -194,3 +194,43 @@ button, input, select, textarea {
   padding: 0;
 }
 
+.critter-img img,
+.modal-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.critter-card {
+  border: none;             
+  background: transparent;  
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.critter-card:hover {
+  transform: translateY(-4px);
+}
+
+.critter-card:hover img {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+
+.critter-grid .critter-img {
+  border: none;
+  background: transparent;
+  height: 90px;
+}
+
+.critter-card.collected b::after {
+  content: ' ✓';
+  color: #3a9d3a;
+}

@@ -19,17 +19,18 @@
         <input type="text" id="stock-input" placeholder="Search Fish, bug, sea creatures...">
     </div>
     <div class="filter-bar">
-        <button class="chip active">All</button>
-        <button class="chip">&#128031 Fish</button>
-        <button class="chip">&#129419 Bugs</button>
-        <button class="chip">&#128025 Sea Creatures</button>
+        <button class="chip active" data-type="all">All</button>
+        <button class="chip" data-type="fish">&#128031 Fish</button>
+        <button class="chip" data-type="bugs">&#129419 Bugs</button>
+        <button class="chip" data-type="sea">&#128025 Sea Creatures</button>
         <select class="chip">
             <option>Month</option>
         </select>
         <select class="chip">
             <option>Location</option>
         </select>
-        <label class="chip"><input type="checkbox"> Missing only</label>
+        <label class="chip"><input type="checkbox" id="missing-filter"> Missing only</label>
+        <label class="chip"><input type="checkbox" id="catchable-filter"> Catchable now</label>
     </div>
 
     <div class="progress-section">
@@ -54,44 +55,15 @@
         </div>
     </div>
     </div>
-    <!-- TEST -->
+    
+    <h3 id="catch-title">All critters</h3>
+    <div class="critter-grid" id="critter-grid"></div>
 
-    <h3>Catchable right now</h3>
-    <div class="critter-grid">
-        <button class="critter-card" data-name="Critter A" data-type="Fish"
-          data-months="Mar - Nov" data-time="4 PM - 9 AM" data-location="River" data-price="400">
-        <div class="critter-img">image</div>
-        <b>Critter A</b>
-        <small>Mar - Nov · 4 PM - 9 AM · River</small>
-        </button>
 
-        <button class="critter-card" data-name="Critter B" data-type="Bug"
-          data-months="Jun - Sep" data-time="All day" data-location="On trees" data-price="1200">
-            <div class="critter-img">image</div>
-            <b>Critter B</b>
-            <small>Jun - Sep · All day · On trees</small>
-        </button>
-
-        <button class="critter-card" data-name="Critter C" data-type="Sea Creature"
-          data-months="All year" data-time="9 PM - 4 AM" data-location="Ocean" data-price="600">
-            <div class="critter-img">image</div>
-            <b>Critter C</b>
-            <small>All year · 9 PM - 4 AM · Ocean</small>
-        </button>
-
-        <button class="critter-card" data-name="Critter D" data-type="Fish"
-          data-months="Dec - Feb" data-time="All day" data-location="Pier" data-price="900">
-            <div class="critter-img">image</div>
-            <b>Critter D</b>
-            <small>Dec - Feb · All day · Pier</small>
-        </button>
-    </div>
-
-<!-- the pop-up (one shared dialog, filled in by JS) -->
     <dialog id="critter-modal">
     <div class="modal-body">
         <button id="modal-close" aria-label="Close">✕</button>
-        <div class="modal-img">image</div>
+        <div class="modal-img" id="modal-img">image</div>
             <h2 id="modal-name"></h2>
             <p id="modal-type"></p>
             <ul class="modal-details">
@@ -106,8 +78,6 @@
    
 
     <script src="ACNH-scripts.js"></script>
-
-    <!-- ADD ALL CREATURES HERE. -->
 
     </body>
 </html>
