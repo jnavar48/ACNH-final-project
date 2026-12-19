@@ -4,6 +4,7 @@ const modal = document.getElementById('critter-modal');
 const searchInput = document.getElementById('stock-input');
 const catchableFilter = document.getElementById('catchable-filter');
 const missingFilter = document.getElementById('missing-filter');
+const monthFilter = document.getElementById('month-filter');
 const collectedBox = document.getElementById('modal-collected');
 
 const hemisphere = 'north'; 
@@ -17,6 +18,15 @@ let userId = localStorage.getItem('userId');
 if (!userId) {
   userId = crypto.randomUUID();
   localStorage.setItem('userId', userId);
+}
+
+function locationOf(c) {
+  return c.location || 'Ocean';   
+}
+
+function inMonth(c, month) {
+  const data = c[hemisphere];
+  return !!(data && data.months_array && data.months_array.includes(month));
 }
 
 function keyOf(c) {
@@ -40,7 +50,7 @@ function hourInRange(rangeText, hour) {
     const end = toHour(b || '');
     if (start === null || end === null) return false;
     if (start < end) return hour >= start && hour < end;
-    return hour >= start || hour < end;   // crosses midnight
+    return hour >= start || hour < end; 
   });
 }
 
@@ -118,6 +128,7 @@ function render() {
     (!catchableFilter.checked || isCatchableNow(c)) &&
     (!missingFilter.checked || !collected.has(keyOf(c))) &&
     (currentType === 'all' || c.critterType === currentType) &&
+    (!monthFilter.value || inMonth(c, Number(monthFilter.value))) &&
     c.name.toLowerCase().includes(search)
   );
 
@@ -155,7 +166,7 @@ grid.addEventListener('click', e => {
   document.getElementById('modal-months').textContent = data.months || 'Unknown';
   document.getElementById('modal-time').textContent =
     timeThisMonth(c, new Date().getMonth() + 1) || 'Unknown';
-  document.getElementById('modal-location').textContent = c.location || 'Ocean';
+  document.getElementById('modal-location').textContent = locationOf(c);
   document.getElementById('modal-price').textContent = c.sell_nook || 'Unknown';
   document.getElementById('modal-img').innerHTML =
     `<img src="${c.image_url || ''}" alt="${c.name}">`;
@@ -209,5 +220,6 @@ document.querySelectorAll('.chip[data-type]').forEach(btn => {
 searchInput.addEventListener('input', render);
 catchableFilter.addEventListener('change', render);
 missingFilter.addEventListener('change', render);
+monthFilter.addEventListener('change', render);
 
 init();

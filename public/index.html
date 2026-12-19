@@ -10,9 +10,9 @@
     <nav id="main-nav">
         <span class="logo">&#127811 Critter Tracker</span>
         <ul>
-            <li><a href="">Home</a></li>
-            <li><a href="">About</a></li>
-           <li><a href="">Help</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="help.html">Help</a></li>
         </ul>
     </nav>
     <div class="search-container">
@@ -23,11 +23,20 @@
         <button class="chip" data-type="fish">&#128031 Fish</button>
         <button class="chip" data-type="bugs">&#129419 Bugs</button>
         <button class="chip" data-type="sea">&#128025 Sea Creatures</button>
-        <select class="chip">
-            <option>Month</option>
-        </select>
-        <select class="chip">
-            <option>Location</option>
+        <select class="chip" id="month-filter">
+            <option value="">All months</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
         </select>
         <label class="chip"><input type="checkbox" id="missing-filter"> Missing only</label>
         <label class="chip"><input type="checkbox" id="catchable-filter"> Catchable now</label>
@@ -35,23 +44,23 @@
 
     <div class="progress-section">
     <div class="progress-card">
-        <b>Fish</b> <span id="fish-count">32 / 80</span>
+        <b>Fish</b> <span id="fish-count">0 / 0</span>
         <div class="progress-bar">
-        <div class="progress-fill" id="fish-fill" style="width: 40%"></div>
+        <div class="progress-fill" id="fish-fill" style="width: 0%"></div>
         </div>
     </div>
 
     <div class="progress-card">
-        <b>Bugs</b> <span id="bugs-count">20 / 80</span>
+        <b>Bugs</b> <span id="bugs-count">0 / 0</span>
         <div class="progress-bar">
-        <div class="progress-fill" id="bugs-fill" style="width: 25%"></div>
+        <div class="progress-fill" id="bugs-fill" style="width: 0%"></div>
         </div>
     </div>
 
     <div class="progress-card">
-        <b>Sea Creatures</b> <span id="sea-count">9 / 40</span>
+        <b>Sea Creatures</b> <span id="sea-count">0 / 0</span>
         <div class="progress-bar">
-        <div class="progress-fill" id="sea-fill" style="width: 22%"></div>
+        <div class="progress-fill" id="sea-fill" style="width: 0%"></div>
         </div>
     </div>
     </div>
