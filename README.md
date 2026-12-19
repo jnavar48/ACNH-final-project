@@ -14,7 +14,7 @@ ACNH Critter Tracker helps *Animal Crossing: New Horizons* players complete thei
 
 **Data:** critter information comes from the [Nookipedia API](https://api.nookipedia.com/). Your collection is stored in a Supabase database and saved by an anonymous ID in your browser, so there is no account to create.
 
-**Live site:** <PASTE YOUR VERCEL LINK HERE>
+**Live site:** acnh-final-project.vercel.app
 
 ## Target Browsers
 
@@ -215,4 +215,3 @@ There are no `PUT` or `PATCH` endpoints. Static files are served from `public/` 
 3. Make the layout **responsive** for phones and tablets.
 4. Add **automated tests** for the API endpoints (for example Jest with Supertest).
 5. Store critter data in Supabase to reduce Nookipedia calls and speed up page loads.
-6. Add a `start` script and a `.env.example` file to `package.json` and the repository.
