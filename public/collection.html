@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Collection - ACNH Critter Tracker</title>
+    <link rel="stylesheet" href="ACNH-stylesheet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="main-nav">
+        <span class="logo">&#127811 Critter Tracker</span>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="collection.html">My Collection</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <section class="about-banner">
+        <h2>My Collection</h2>
+        <p id="collection-message">Loading your collection...</p>
+    </section>
+
+    <h3 class="section-title">Progress</h3>
+    <div class="chart-row">
+        <div class="chart-box"><canvas id="fish-chart"></canvas></div>
+        <div class="chart-box"><canvas id="bugs-chart"></canvas></div>
+        <div class="chart-box"><canvas id="sea-chart"></canvas></div>
+    </div>
+
+    <h3 class="section-title">Critters you've collected</h3>
+    <div class="slider-box" id="slider-area">
+        <div class="swiper collection-swiper">
+            <div class="swiper-wrapper" id="slides"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js"></script>
+    <script src="collection.js"></script>
+</body>
+</html>

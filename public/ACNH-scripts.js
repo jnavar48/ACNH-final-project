@@ -223,3 +223,4 @@ missingFilter.addEventListener('change', render);
 monthFilter.addEventListener('change', render);
 
 init();
+

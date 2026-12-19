@@ -370,3 +370,44 @@ button, input, select, textarea {
   margin: 8px 0 0;
   line-height: 1.5;
 }
+
+/* ---------- collection page ---------- */
+.chart-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-box {
+  flex: 1;
+  box-sizing: border-box;
+  border: 2px solid #555;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 16px;
+}
+
+.slider-box {
+  border: 2px solid #555;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 20px 50px 10px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.collection-swiper {
+  --swiper-theme-color: #409720;
+  padding-bottom: 40px;
+}
+
+.collection-swiper .swiper-slide {
+  text-align: center;
+}
+
+.collection-swiper .swiper-slide img {
+  display: block;
+  height: 90px;
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
